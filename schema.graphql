@@ -1,0 +1,67 @@
+enum SwapDirection {
+  BUY
+  SELL
+}
+
+type SwapEvent @entity(immutable: true) {
+  id: Bytes!
+  pair: Bytes!
+  token: Bytes!
+  txFrom: Bytes!
+  direction: SwapDirection!
+  amountETH: BigDecimal!
+  amountToken: BigDecimal!
+  block: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+  txHash: Bytes!
+}
+
+type SandwichAttack @entity(immutable: true) {
+  id: Bytes!
+  attacker: MEVBot!
+  victim: Bytes!
+  pair: Bytes!
+  token: Bytes!
+  tokenName: String!
+  tokenSymbol: String!
+  frontrunTx: Bytes!
+  victimTx: Bytes!
+  backrunTx: Bytes!
+  attackerProfit: BigDecimal!
+  victimLoss: BigDecimal!
+  block: BigInt!
+  timestamp: BigInt!
+}
+
+type MEVBot @entity {
+  id: Bytes!
+  attackCount: Int!
+  totalProfit: BigDecimal!
+  firstSeen: BigInt!
+  lastSeen: BigInt!
+  attacks: [SandwichAttack!]! @derivedFrom(field: "attacker")
+}
+
+type TrackedPair @entity {
+  id: Bytes!
+  token0: Bytes!
+  token1: Bytes!
+  token: Bytes!
+  tokenName: String!
+  tokenSymbol: String!
+  createdBlock: BigInt!
+  sandwichCount: Int!
+}
+
+type PairBlock @entity {
+  id: String!
+  pair: Bytes!
+  block: BigInt!
+  swapCount: Int!
+  actors: [Bytes!]!
+  directions: [String!]!
+  txHashes: [Bytes!]!
+  logIndices: [BigInt!]!
+  ethAmounts: [BigDecimal!]!
+}

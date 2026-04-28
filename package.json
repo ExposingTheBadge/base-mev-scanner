@@ -1,0 +1,17 @@
+{
+  "name": "base-mev-scanner",
+  "version": "1.0.0",
+  "description": "Graph Protocol subgraph for detecting sandwich/MEV attacks on Base chain V2 DEXs",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy base-mev-scanner"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.80.0",
+    "@graphprotocol/graph-ts": "^0.35.0"
+  },
+  "devDependencies": {
+    "matchstick-as": "^0.6.0"
+  }
+}

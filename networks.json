@@ -1,0 +1,16 @@
+{
+  "base": {
+    "UniswapV2Factory": {
+      "address": "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6",
+      "startBlock": 2160000
+    },
+    "BaseSwapFactory": {
+      "address": "0xFDa619b6d20975be80A10332cD39b9a4b0FAa8BB",
+      "startBlock": 1800000
+    },
+    "SushiSwapFactory": {
+      "address": "0x71524B4f93c58fcbF659783284E38825f0622859",
+      "startBlock": 2000000
+    }
+  }
+}
